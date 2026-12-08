@@ -5,9 +5,19 @@
 window.JEPessoasVersion = (function () {
   'use strict';
 
-  const CURRENT_VERSION = '1.3.0';
+  const CURRENT_VERSION = '1.3.1-Snapshot';
 
   const CHANGELOG = [
+    {
+      version: '1.3.1-Snapshot',
+      date: '2026-12-08',
+      title: 'Novo portal suportado: SSO TSE — Login (Odin / Keycloak) centralizado, com Glow e alternância animada sem pulos',
+      features: [
+        'Inclusão do SSO TSE (sso.tse.jus.br e ambientes /realms/*) como portal suportado no painel do popup e no ciclo de vida da extensão, com chave habilitadora independente (xtEnabledSso) e interruptor flutuante na tela.',
+        'Correção definitiva do corte lateral do formulário de login em janelas estreitas ou divididas: centralização simétrica contínua em qualquer largura de tela, remoção do min-width fixo de 1100px e responsividade por max-width real.',
+        'Aplicação do Glow azul tradicional do TSE XT com respiração luminosa em div.content > div.box-form e transição FLIP suave em tempo real (ON ↔ OFF sem recarregar a aba e sem pulos).'
+      ]
+    },
     {
       version: '1.3.0',
       date: '2026-11-19',

@@ -1,5 +1,13 @@
 # Changelog — TSE XT
 
+## 1.3.1-Snapshot — 08/12/2026
+
+- **Novo portal suportado: SSO TSE — Login (`sso.tse.jus.br` e ambientes `/realms/*`) (`manifest.json`, `background.js`, `popup/popup.html`, `popup/popup.js`, `popup/popup.css`, `content/sso.css`, `content/modules/ssoModernizer.js`)**:
+  - **Painel de controle multi-portal**: incluído **SSO TSE — Login** na seção *Portais suportados* do popup, com link oficial (`sso.tse.jus.br`), pílula de status (`Ativo` / `Desligado`) e chave habilitadora independente (`xtEnabledSso`), além do interruptor flutuante persistente na própria tela (deslocado automaticamente abaixo da barra `.topo` em ambientes de Homologação/DSV).
+  - **Centralização em qualquer largura de janela**: corrigido o defeito estrutural do tema nativo (`body { align-items: flex-end }`, `.box-form { min-width: 1100px }` e media queries por `max-device-width`) que empurrava o formulário de identificador e senha para coordenadas negativas fora da tela em janelas divididas ou estreitas. O formulário agora permanece sempre no centro geométrico da janela (`0px` de desvio em `1280px`, `960px`, `740px` e `440px`), empilhando brasão, provedores e botão `ENTRAR` por `max-width` real.
+  - **Glow tradicional do TSE XT e atuação animada sem pulos**: aplicado o cartão Glassmorfismo com o halo azul/ciano pulsante (`jeSsoCardGlowPulse`) bem visível em `body > div > div > div.content > div.box-form` sobre a foto institucional de fundo, entrada suave sem FOUC em `document_start` e alternância `ON ↔ OFF` em tempo real via animação FLIP (`Web Animations API`), sem recarregar a aba (evitando reenvio de `POST` do Keycloak) e sem saltos visuais.
+- **Verificação**: **258 testes automatizados** (`node --test`), `node scripts/lint-spt.mjs` (6 arquivos, 0 achados), pacote ZIP validado e inspeção visual/geométrica ao vivo no Chrome (porta 9222).
+
 ## 1.3.0 — 19/11/2026
 
 Liberação estável consolidando a expansão ao **SPT — Gestão de Frequência de Prestadores**, o popup multi-portal e a revisão completa de fiscalização CLT/Digisystem (`1.2.7-Snapshot` a `1.2.23-Snapshot`):

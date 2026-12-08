@@ -2,7 +2,7 @@
 
 **Versão estável: 1.3.0 — 19/11/2026.** [Novidades](CHANGELOG.md) · [Materiais de liberação](docs/release-1.3.0.md)
 
-Uma extensão Manifest V3 para navegadores Chromium (Google Chrome, Microsoft Edge, Brave) projetada para transformar e modernizar a interface e usabilidade do portal **Meu Espaço** (`meuespaco.tse.jus.br/portalservidor2`) e do **SPT — Consulta de Frequência** (`spt-consultafrequencia.tse.jus.br/spt-consultafrequencia`), do **Tribunal Superior Eleitoral (TSE)**.
+Uma extensão Manifest V3 para navegadores Chromium (Google Chrome, Microsoft Edge, Brave) projetada para transformar e modernizar a interface e usabilidade do portal **Meu Espaço** (`meuespaco.tse.jus.br/portalservidor2`), do **SPT — Consulta de Frequência** (`spt-consultafrequencia.tse.jus.br/spt-consultafrequencia`) e das páginas de autenticação do **SSO TSE / Odin** (`sso.tse.jus.br/realms/*`), do **Tribunal Superior Eleitoral (TSE)**.
 
 > ⚠️ **Aplicação experimental.** O TSE XT tem o único objetivo de melhorar a experiência do usuário nos portais Meu Espaço e SPT — Gestão de Frequência (controle de ponto, Reembolso Farmacêutico, Gestão de Serviço Extraordinário, fiscalização contratual de frequência e demais serviços). Pode conter erros e **não representa nenhuma garantia** de aquisição de bancos de horas, pecúnias ou outros direitos relativos ao cumprimento da jornada de trabalho. Um aviso com esse teor é exibido no primeiro uso e a cada atualização de versão.
 
@@ -16,6 +16,7 @@ Uma extensão Manifest V3 para navegadores Chromium (Google Chrome, Microsoft Ed
    - **Reembolso Farmacêutico** (`ReembolsoFarmaceuticoAction`): formulário de novo pedido reconstruído, busca de medicamento, calculadora de desconto, badges de status.
    - **Gestão de Serviço Extraordinário** (`HoraExtraGestao`): painel de KPI por servidor com o mesmo indicador de excedente/pecúnia do Espelho de Ponto.
    - **SPT — Gestão de Frequência de Prestadores** (`spt-consultafrequencia`): tela de logon e gestão modernizadas, combobox pesquisável de Unidades, 5 KPIs CLT no acompanhamento individual e Relatório Consolidado de Horas por Unidade (modos `TSE XT / Digi` e `SPT Puro`, com Anexo de Interpretação, exportação CSV e impressão A4 paisagem). Os dados de prestadores (nome, CPF, contrato, batidas e horas) são processados exclusivamente no navegador, com expiração automática do relatório salvo em `chrome.storage.local` após 7 dias e botão "Apagar relatório salvo".
+   - **SSO TSE — Login (Keycloak / Odin)** (`sso.tse.jus.br/realms/*` e ambientes internos): correção de layout responsivo para manter o formulário de usuário e senha sempre centralizado em qualquer largura de janela, aplicação do Glow azul tradicional do TSE XT em `div.box-form` e interruptor `ON / OFF` independente com transição FLIP animada em tempo real (sem recarregar a página e sem pulos).
 
 ---
 

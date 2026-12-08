@@ -1,17 +1,17 @@
 # 🔒 Política de Privacidade — TSE XT
 
-**Última atualização:** 18 de novembro de 2026
+**Última atualização:** 8 de dezembro de 2026
 
-**Versão da política:** 1.4.0
+**Versão da política:** 1.4.1
 
-**Extensão de referência:** 1.2.19-Snapshot
+**Extensão de referência:** 1.3.1-Snapshot
 
 **Repositório:** [https://github.com/lukeboh/tse-xt](https://github.com/lukeboh/tse-xt)
 
 ---
 
 ## 1. Introdução e Compromisso
-O **TSE XT** é uma extensão de navegador desenvolvida para aprimorar a usabilidade, a interface visual e, em telas específicas (como o Espelho de Ponto e o SPT — Gestão de Frequência), os cálculos analíticos e relatórios de apoio à gestão de frequência nos portais **Meu Espaço** e **SPT — Consulta de Frequência** do **Tribunal Superior Eleitoral (TSE)**. Esta Política de Privacidade estabelece o compromisso com a proteção, sigilo e transparência total dos dados do usuário e dos prestadores/servidores consultados.
+O **TSE XT** é uma extensão de navegador desenvolvida para aprimorar a usabilidade, a interface visual e, em telas específicas (como o Espelho de Ponto e o SPT — Gestão de Frequência), os cálculos analíticos e relatórios de apoio à gestão de frequência nos portais **Meu Espaço**, **SPT — Consulta de Frequência** e na interface de autenticação **SSO TSE (Odin / Keycloak)** do **Tribunal Superior Eleitoral (TSE)**. Esta Política de Privacidade estabelece o compromisso com a proteção, sigilo e transparência total dos dados do usuário e dos prestadores/servidores consultados.
 
 ---
 
@@ -26,7 +26,7 @@ O TSE XT adota o princípio de **Privacidade por Design (*Privacy by Design*)**:
 ## 3. Finalidade das Permissões Utilizadas
 As permissões declaradas no manifesto seguem o **Princípio do Menor Privilégio (*Least Privilege*)**:
 - `storage` (**Armazenamento Local**): Utilizada para persistir, apenas no `chrome.storage.local` do próprio navegador:
-  - preferências de configuração (chaves habilitadoras por portal Meu Espaço / SPT, estilo e destaque dos cards de KPI, modo de abertura do menu de serviços);
+  - preferências de configuração (chaves habilitadoras por portal Meu Espaço / SPT / SSO TSE, estilo e destaque dos cards de KPI, modo de abertura do menu de serviços);
   - últimos parâmetros dos relatórios, separados por login/módulo: períodos, matrículas selecionadas e unidade no Reconhecimento Posterior, agrupamento, filtro da Auditoria de Pagamento, ordenação da Auditoria de Horas Perdidas e parâmetros de consulta do Relatório Consolidado do SPT (unidade, período, contrato, modo de cálculo, Home Office, desconto de intervalo e feriados personalizados);
   - a versão em que o aviso de aplicação experimental foi confirmado;
   - o resultado da Auditoria de Horas Perdidas, por matrícula, para reabrir sem refazer a varredura;
@@ -37,7 +37,7 @@ As permissões declaradas no manifesto seguem o **Princípio do Menor Privilégi
 
   Esses dados não são enviados automaticamente a terceiros e são apagados ao remover a extensão. A extensão também usa `localStorage`/`sessionStorage` da página do portal para lembrar o tema, a lista de unidades/contratos/períodos da sessão do SPT e o estado da tela de login entre uma página e outra.
 - `activeTab`: Utilizada temporariamente apenas quando o usuário clica no botão "Atualizar Página do Portal" no popup, permitindo recarregar a aba ativa para aplicar as preferências selecionadas.
-- `host_permissions` (`*://meuespaco.tse.jus.br/*`, `*://spt-consultafrequencia.tse.jus.br/*` e `*://*.tse.jus.br/*`): Restrita exclusivamente aos domínios oficiais do Tribunal para permitir a injeção de estilos e funcionalidades nas páginas dos portais Meu Espaço (Espelho de Ponto, Reembolso Farmacêutico, Gestão de Serviço Extraordinário e demais telas do menu clássico) e SPT — Consulta de Frequência (`/spt-consultafrequencia/*`).
+- `host_permissions` (`*://meuespaco.tse.jus.br/*`, `*://spt-consultafrequencia.tse.jus.br/*`, `*://sso.tse.jus.br/*` e `*://*.tse.jus.br/*`): Restrita exclusivamente aos domínios oficiais do Tribunal para permitir a injeção de estilos e funcionalidades nas páginas dos portais Meu Espaço (Espelho de Ponto, Reembolso Farmacêutico, Gestão de Serviço Extraordinário e demais telas do menu clássico), SPT — Consulta de Frequência (`/spt-consultafrequencia/*`) e SSO TSE (`/realms/*`, exclusivamente estilização visual e centralização responsiva do cartão de login, sem ler nem armazenar credenciais).
 
 ---
 

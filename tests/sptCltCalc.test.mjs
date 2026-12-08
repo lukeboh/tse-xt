@@ -1094,7 +1094,7 @@ test('C3 — background.js: onInstalled consulta apenas portais suportados (Meu 
   installedListener({ reason: 'update' });
   assert.ok(Array.isArray(queriedUrls));
   assert.ok(!queriedUrls.includes('*://*.tse.jus.br/*'));
-  assert.ok(queriedUrls.every((u) => u.includes('/portalservidor2/') || u.includes('/spt-consultafrequencia/')));
+  assert.ok(queriedUrls.every((u) => u.includes('/portalservidor2/') || u.includes('/spt-consultafrequencia/') || u.includes('/realms/')));
 
   // 2) Em instalação de produção (com update_url), reloadExtension é recusado
   let prodResp = null;
@@ -1162,13 +1162,17 @@ test('C4 — alternar a chave do portal adia o reload da aba enquanto um relató
 
 test('D1 — manifest.json separa content_scripts por portal para carregar no SPT apenas o CSS e JS necessários', () => {
   const manifest = JSON.parse(readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'));
-  assert.equal(manifest.content_scripts.length, 2);
+  assert.equal(manifest.content_scripts.length, 3);
 
   const meuEspacoEntry = manifest.content_scripts.find((cs) => cs.matches.some((m) => m.includes('/portalservidor2/')));
   const sptEntry = manifest.content_scripts.find((cs) => cs.matches.some((m) => m.includes('/spt-consultafrequencia/')));
+  const ssoEntry = manifest.content_scripts.find((cs) => cs.matches.some((m) => m.includes('/realms/')));
 
   assert.ok(meuEspacoEntry);
   assert.ok(sptEntry);
+  assert.ok(ssoEntry);
+  assert.deepEqual(ssoEntry.css, ['content/sso.css']);
+  assert.deepEqual(ssoEntry.js, ['content/modules/ssoModernizer.js']);
 
   // O SPT deve carregar apenas xt-shell.css e spt-gestao.css, sem content.css, espelho-ponto.css, reembolso-farmaceutico.css ou hora-extra-gestao.css
   assert.deepEqual(sptEntry.css, ['content/xt-shell.css', 'content/spt-gestao.css']);

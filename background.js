@@ -12,9 +12,15 @@ const SPT_URL_PATTERNS = [
   '*://*.tse.jus.br/spt-consultafrequencia/*'
 ];
 
+const SSO_URL_PATTERNS = [
+  '*://sso.tse.jus.br/realms/*',
+  '*://*.tse.jus.br/realms/*'
+];
+
 const SUPPORTED_PORTAL_URL_PATTERNS = [
   ...MEU_ESPACO_URL_PATTERNS,
-  ...SPT_URL_PATTERNS
+  ...SPT_URL_PATTERNS,
+  ...SSO_URL_PATTERNS
 ];
 
 function isDevelopmentInstall() {
@@ -34,14 +40,17 @@ function isSupportedPortalUrl(url) {
     const host = parsed.hostname.toLowerCase();
     const isTseHost = host === 'meuespaco.tse.jus.br'
       || host === 'spt-consultafrequencia.tse.jus.br'
+      || host === 'sso.tse.jus.br'
       || host.endsWith('.tse.jus.br');
     if (!isTseHost) return false;
     return parsed.pathname.startsWith('/portalservidor2/')
       || parsed.pathname === '/portalservidor2'
       || parsed.pathname.startsWith('/spt-consultafrequencia/')
-      || parsed.pathname === '/spt-consultafrequencia';
+      || parsed.pathname === '/spt-consultafrequencia'
+      || parsed.pathname.startsWith('/realms/')
+      || parsed.pathname === '/realms';
   } catch (_) {
-    return /^https?:\/\/(?:[a-z0-9-]+\.)*tse\.jus\.br\/(?:portalservidor2|spt-consultafrequencia)(?:\/|$)/i.test(url);
+    return /^https?:\/\/(?:[a-z0-9-]+\.)*tse\.jus\.br\/(?:portalservidor2|spt-consultafrequencia|realms)(?:\/|$)/i.test(url);
   }
 }
 
@@ -49,9 +58,14 @@ function isSptPortalUrl(url) {
   return isSupportedPortalUrl(url) && /\/spt-consultafrequencia(?:\/|$)/i.test(String(url || ''));
 }
 
+function isSsoPortalUrl(url) {
+  return isSupportedPortalUrl(url) && /\/realms(?:\/|$)/i.test(String(url || ''));
+}
+
 function safeReloadOrNotifyTab(tabId, url, reason) {
   if (!tabId) return;
   const isSpt = isSptPortalUrl(url);
+  const isSso = isSsoPortalUrl(url);
   const doReloadOrNotify = (running) => {
     if (running) {
       if (chrome.tabs?.sendMessage) {
@@ -62,13 +76,16 @@ function safeReloadOrNotifyTab(tabId, url, reason) {
       }
       return;
     }
-    if (isSpt && reason !== 'install') {
+    if ((isSpt || isSso) && reason !== 'install') {
       if (chrome.tabs?.sendMessage) {
         chrome.tabs.sendMessage(tabId, {
           action: 'extensionUpdatedBanner',
           version: chrome.runtime?.getManifest?.()?.version || ''
         }, () => { void chrome.runtime?.lastError; });
       }
+      return;
+    }
+    if (isSso && /\/login-actions\//i.test(url || '')) {
       return;
     }
     if (!/EspelhoPonto/i.test(url || '')) {

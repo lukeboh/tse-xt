@@ -12,7 +12,13 @@ document.addEventListener('DOMContentLoaded', () => {
     navMenuMode: 'hover',
     xtThemeEnabled: true,
     xtEnabledMeuEspaco: null,
-    xtEnabledSpt: true
+    xtEnabledSpt: true,
+    xtEnabledSso: true
+  };
+  const PORTAL_CONTROLS = {
+    xtEnabledMeuEspaco: { toggleId: 'toggleMeuEspaco', pillId: 'statusMeuEspaco' },
+    xtEnabledSpt: { toggleId: 'toggleSpt', pillId: 'statusSpt' },
+    xtEnabledSso: { toggleId: 'toggleSso', pillId: 'statusSso' }
   };
   const VALUES = {
     kpiCardStyle: ['flat', 'gradient'],
@@ -29,9 +35,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function paintPortalStatus(portalKey, enabled) {
-    const isMeuEspaco = portalKey === 'xtEnabledMeuEspaco';
-    const toggle = document.getElementById(isMeuEspaco ? 'toggleMeuEspaco' : 'toggleSpt');
-    const pill = document.getElementById(isMeuEspaco ? 'statusMeuEspaco' : 'statusSpt');
+    const meta = PORTAL_CONTROLS[portalKey];
+    if (!meta) return;
+    const toggle = document.getElementById(meta.toggleId);
+    const pill = document.getElementById(meta.pillId);
     if (toggle) toggle.checked = !!enabled;
     if (pill) {
       pill.textContent = enabled ? 'Ativo' : 'Desligado';
@@ -49,9 +56,11 @@ document.addEventListener('DOMContentLoaded', () => {
       ? items.xtEnabledMeuEspaco !== false
       : items.xtThemeEnabled !== false;
     const sptEnabled = items.xtEnabledSpt !== false;
+    const ssoEnabled = items.xtEnabledSso !== false;
 
     paintPortalStatus('xtEnabledMeuEspaco', meuEspacoEnabled);
     paintPortalStatus('xtEnabledSpt', sptEnabled);
+    paintPortalStatus('xtEnabledSso', ssoEnabled);
   });
 
   // Alternância de chave habilitadora por portal

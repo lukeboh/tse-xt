@@ -11,7 +11,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const modulesDir = join(__dirname, '..', 'content', 'modules');
 
 const files = readdirSync(modulesDir)
-  .filter((f) => /^spt.*\.js$|^xtToggle\.js$/.test(f))
+  .filter((f) => /^spt.*\.js$|^sso.*\.js$|^xtToggle\.js$/.test(f))
   .sort()
   .map((f) => join(modulesDir, f));
 
