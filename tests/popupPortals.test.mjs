@@ -19,6 +19,8 @@ test('popup.html — declara os 3 portais suportados com links oficiais e chaves
   assert.match(html, /id="toggleMeuEspaco"[^>]*data-portal-key="xtEnabledMeuEspaco"/);
   assert.match(html, /id="toggleSpt"[^>]*data-portal-key="xtEnabledSpt"/);
   assert.match(html, /id="toggleSso"[^>]*data-portal-key="xtEnabledSso"/);
+  assert.match(html, /data-portal="sso-hmg"/);
+  assert.match(html, /id="toggleSsoHmg"[^>]*data-portal-key="xtEnabledSsoHmg"/);
 });
 
 test('popup.js — carrega estado independente de cada portal, persiste alternancia e abre link via chrome.tabs.create', () => {

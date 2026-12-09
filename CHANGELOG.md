@@ -1,5 +1,13 @@
 # Changelog — TSE XT
 
+## 1.3.2-Snapshot — 08/12/2026
+
+- **SSO / Odin de Homologação, Glow respirando e título frontal nítido (`manifest.json`, `background.js`, `popup/popup.html`, `popup/popup.js`, `popup/popup.css`, `content/modules/ssoModernizer.js`, `content/sso.css`)**:
+  - **SSO / Odin — HMG no painel de controle**: incluído **SSO / Odin — HMG** (`sso-interno-hmg.tse.jus.br` e `sso-hmg.tse.jus.br`, com link direto para `odin3-hmg.tse.jus.br/odin`) na lista de portais suportados do popup, com chave independente (`xtEnabledSsoHmg` / `je_xt_sso_hmg_enabled`) separada da produção (`xtEnabledSso`) e cobertura explícita no manifesto para `/realms/*` e `/auth/realms/*`.
+  - **Glow respirando igual aos demais cards**: removido o brilho ciano estático que competia no próprio `div.box-form`, concentrando 100% do halo azul/ciano no `::after` animado (`jeSsoCardGlowPulse`, `3s ease-in-out infinite`, acelerando para `1.7s` em `:hover`/`:focus-within`) com variação contínua entre vale suave (`1.5px / 0.22`) e pico luminoso (`4px / 0.88`).
+  - **Título acima do card sempre na frente do Glow**: elevados `div.content > .sistema-cliente` (ex.: *"Extranet do TSE"*, *"ODIN"*, *"Justiça Eleitoral"*) e `.main > .logo` para `z-index: 5` (acima de `z-index: 1` de `div.box-form`), com texto branco puro e sombra escura de recorte (sem blur ciano) para leitura nítida mesmo no pico do brilho.
+- **Verificação**: **260 testes automatizados** (`node --test`), `node scripts/lint-spt.mjs` (6 arquivos, 0 achados), pacote ZIP `dist/tse-xt-v1.3.2.zip` validado e conferência ao vivo em `sso.tse.jus.br` e `sso-interno-hmg.tse.jus.br` no Chrome 9222.
+
 ## 1.3.1-Snapshot — 08/12/2026
 
 - **Novo portal suportado: SSO TSE — Login (`sso.tse.jus.br` e ambientes `/realms/*`) (`manifest.json`, `background.js`, `popup/popup.html`, `popup/popup.js`, `popup/popup.css`, `content/sso.css`, `content/modules/ssoModernizer.js`)**:

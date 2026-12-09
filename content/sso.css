@@ -205,13 +205,15 @@ body.je-xt-sso.je-xt-enabled .main {
 }
 
 body.je-xt-sso.je-xt-enabled .main > .logo {
+  position: relative !important;
+  z-index: 5 !important;
   grid-column: 1 !important;
   justify-self: end !important;
   flex-grow: 0 !important;
   width: auto !important;
   height: auto !important;
   padding: 0 20px 0 0 !important;
-  margin: 48px 0 0 0 !important;
+  margin: 50px 0 0 0 !important;
 }
 
 body.je-xt-sso.je-xt-enabled .main > .logo img {
@@ -240,24 +242,34 @@ body.je-xt-sso.je-xt-enabled .main > div.content {
   box-sizing: border-box !important;
 }
 
+/* Camada frontal (z-index: 5 > card z-index: 1): o texto acima do card fica
+   sempre NA FRENTE do halo luminoso do box-form, com sombra escura de recorte
+   (sem blur ciano) para leitura nítida mesmo no pico do Glow e sobre o sol da foto. */
 body.je-xt-sso.je-xt-enabled div.content > .sistema-cliente {
+  position: relative !important;
+  z-index: 5 !important;
   display: block !important;
   font-family: var(--je-font) !important;
   font-size: 30px !important;
   font-weight: 800 !important;
   letter-spacing: -0.02em !important;
-  line-height: 1.18 !important;
-  padding: 0 0 12px 4px !important;
+  line-height: 1.2 !important;
+  padding: 0 0 14px 4px !important;
   margin: 0 !important;
   width: auto !important;
   height: auto !important;
-}
-
-body.je-xt-sso.je-xt-enabled div.content > .sistema-cliente .secondary {
   color: #ffffff !important;
   text-shadow:
-    0 2px 14px rgba(6, 24, 48, 0.68),
-    0 0 24px rgba(0, 150, 255, 0.42) !important;
+    0 1px 2px rgba(6, 18, 36, 0.96),
+    0 3px 10px rgba(6, 18, 36, 0.88),
+    0 8px 22px rgba(6, 18, 36, 0.72) !important;
+  -webkit-text-stroke: 0.35px rgba(6, 18, 36, 0.32);
+}
+
+body.je-xt-sso.je-xt-enabled div.content > .sistema-cliente *,
+body.je-xt-sso.je-xt-enabled div.content > .sistema-cliente .secondary {
+  color: #ffffff !important;
+  text-shadow: inherit !important;
 }
 
 /* ==========================================================================
@@ -266,14 +278,16 @@ body.je-xt-sso.je-xt-enabled div.content > .sistema-cliente .secondary {
 body.je-xt-sso div.content > div.box-form,
 body.je-xt-sso div.content > div.box-form-center {
   position: relative;
+  z-index: 1;
   transition:
     box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.34s ease,
     background-color 0.34s ease;
 }
 
-/* Halo dedicado em ::after para respiração luminosa contínua e fade suave
-   ao ligar/desligar sem competir com transform/box-shadow do próprio card */
+/* Halo dedicado em ::after para respiração luminosa contínua: o box-form guarda
+   apenas a sombra escura de profundidade tátil, enquanto 100% do brilho azul/ciano
+   vive neste ::after para que o ciclo de inspiração/expiração seja bem visível. */
 body.je-xt-sso div.content > div.box-form::after,
 body.je-xt-sso div.content > div.box-form-center::after {
   content: "";
@@ -295,15 +309,12 @@ body.je-xt-sso.je-xt-enabled div.content > div.box-form-center {
   margin: 0 auto !important;
   padding: 30px 36px 28px !important;
   border-radius: var(--je-radius-lg);
-  background: rgba(255, 255, 255, 0.94) !important;
+  background: rgba(255, 255, 255, 0.95) !important;
   backdrop-filter: blur(22px) saturate(185%) !important;
   -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
-  border: 1.5px solid rgba(110, 204, 255, 0.78) !important;
+  border: 1.5px solid rgba(110, 204, 255, 0.72) !important;
   box-shadow:
     0 24px 52px -12px rgba(6, 24, 48, 0.56),
-    0 0 0 3.5px rgba(0, 155, 255, 0.38),
-    0 0 28px 3px rgba(0, 180, 255, 0.52),
-    0 0 60px 8px rgba(0, 119, 255, 0.36),
     inset 0 1px 1px rgba(255, 255, 255, 0.96) !important;
   font-family: var(--je-font) !important;
 }
@@ -314,34 +325,21 @@ body.je-xt-sso.je-xt-enabled div.content > div.box-form-center:hover,
 body.je-xt-sso.je-xt-enabled div.content > div.box-form-center:focus-within {
   border-color: rgba(56, 189, 255, 0.95) !important;
   box-shadow:
-    0 26px 56px -12px rgba(6, 24, 48, 0.6),
-    0 0 0 4px rgba(0, 174, 255, 0.52),
-    0 0 34px 5px rgba(0, 190, 255, 0.64),
-    0 0 72px 12px rgba(0, 119, 255, 0.44),
+    0 26px 56px -12px rgba(6, 24, 48, 0.62),
     inset 0 1px 1px rgba(255, 255, 255, 0.98) !important;
 }
 
 body.je-xt-sso.je-xt-enabled div.content > div.box-form::after,
 body.je-xt-sso.je-xt-enabled div.content > div.box-form-center::after {
   opacity: 1;
-  box-shadow:
-    0 0 0 2.5px rgba(0, 198, 255, 0.52),
-    0 0 28px 4px rgba(0, 186, 255, 0.48),
-    0 0 58px 10px rgba(0, 119, 255, 0.34);
-  animation: jeSsoCardGlowPulse 3.2s ease-in-out infinite;
-  @media (prefers-reduced-motion: reduce) {
-    animation-duration: 5.5s;
-  }
+  animation: jeSsoCardGlowPulse 3s ease-in-out infinite !important;
 }
 
 body.je-xt-sso.je-xt-enabled div.content > div.box-form:hover::after,
 body.je-xt-sso.je-xt-enabled div.content > div.box-form:focus-within::after,
 body.je-xt-sso.je-xt-enabled div.content > div.box-form-center:hover::after,
 body.je-xt-sso.je-xt-enabled div.content > div.box-form-center:focus-within::after {
-  animation-duration: 2s;
-  @media (prefers-reduced-motion: reduce) {
-    animation-duration: 3.6s;
-  }
+  animation-duration: 1.7s !important;
 }
 
 /* Entrada elegante na carga inicial sem deslocar nem esconder o layout */
@@ -369,15 +367,15 @@ html.je-sso-entering body.je-xt-sso.je-xt-enabled div.content > .sistema-cliente
 @keyframes jeSsoCardGlowPulse {
   0%, 100% {
     box-shadow:
-      0 0 0 2px rgba(0, 186, 255, 0.38),
-      0 0 22px 2px rgba(0, 170, 255, 0.38),
-      0 0 46px 6px rgba(0, 119, 255, 0.26);
+      0 0 0 1.5px rgba(0, 145, 255, 0.22),
+      0 0 12px 0px rgba(0, 160, 255, 0.2),
+      0 0 24px 1px rgba(0, 119, 255, 0.12);
   }
   50% {
     box-shadow:
-      0 0 0 4px rgba(0, 210, 255, 0.85),
-      0 0 40px 9px rgba(0, 192, 255, 0.76),
-      0 0 80px 18px rgba(0, 128, 255, 0.54);
+      0 0 0 4px rgba(0, 208, 255, 0.88),
+      0 0 38px 8px rgba(0, 190, 255, 0.78),
+      0 0 78px 16px rgba(0, 124, 255, 0.54);
   }
 }
 

@@ -13,12 +13,14 @@ document.addEventListener('DOMContentLoaded', () => {
     xtThemeEnabled: true,
     xtEnabledMeuEspaco: null,
     xtEnabledSpt: true,
-    xtEnabledSso: true
+    xtEnabledSso: true,
+    xtEnabledSsoHmg: true
   };
   const PORTAL_CONTROLS = {
     xtEnabledMeuEspaco: { toggleId: 'toggleMeuEspaco', pillId: 'statusMeuEspaco' },
     xtEnabledSpt: { toggleId: 'toggleSpt', pillId: 'statusSpt' },
-    xtEnabledSso: { toggleId: 'toggleSso', pillId: 'statusSso' }
+    xtEnabledSso: { toggleId: 'toggleSso', pillId: 'statusSso' },
+    xtEnabledSsoHmg: { toggleId: 'toggleSsoHmg', pillId: 'statusSsoHmg' }
   };
   const VALUES = {
     kpiCardStyle: ['flat', 'gradient'],
@@ -57,10 +59,12 @@ document.addEventListener('DOMContentLoaded', () => {
       : items.xtThemeEnabled !== false;
     const sptEnabled = items.xtEnabledSpt !== false;
     const ssoEnabled = items.xtEnabledSso !== false;
+    const ssoHmgEnabled = items.xtEnabledSsoHmg !== false;
 
     paintPortalStatus('xtEnabledMeuEspaco', meuEspacoEnabled);
     paintPortalStatus('xtEnabledSpt', sptEnabled);
     paintPortalStatus('xtEnabledSso', ssoEnabled);
+    paintPortalStatus('xtEnabledSsoHmg', ssoHmgEnabled);
   });
 
   // Alternância de chave habilitadora por portal

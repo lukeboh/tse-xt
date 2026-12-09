@@ -5,9 +5,19 @@
 window.JEPessoasVersion = (function () {
   'use strict';
 
-  const CURRENT_VERSION = '1.3.1-Snapshot';
+  const CURRENT_VERSION = '1.3.2-Snapshot';
 
   const CHANGELOG = [
+    {
+      version: '1.3.2-Snapshot',
+      date: '2026-12-08',
+      title: 'SSO / Odin de Homologação, Glow que respira e título acima do card sempre legível',
+      features: [
+        'Mesma modernização do SSO TSE aplicada ao SSO / Odin de Homologação (sso-interno-hmg e sso-hmg), com chave própria no painel do popup (xtEnabledSsoHmg), independente da produção.',
+        'Glow do card de login passa a respirar com amplitude visível, igual aos cards de KPI: todo o brilho azul/ciano vive no halo animado e o card guarda só a sombra de profundidade.',
+        'Texto acima do card (ex.: "Extranet do TSE", "ODIN", "Justiça Eleitoral") colocado em camada frontal ao Glow, em branco com sombra escura de recorte, para leitura nítida mesmo no pico do brilho.'
+      ]
+    },
     {
       version: '1.3.1-Snapshot',
       date: '2026-12-08',

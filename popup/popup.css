@@ -73,7 +73,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  max-height: 176px;
+  max-height: 196px;
   overflow-y: auto;
   scrollbar-width: thin;
 }

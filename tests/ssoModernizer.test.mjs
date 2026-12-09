@@ -24,10 +24,13 @@ function makeClassList(initial = []) {
   };
 }
 
-function createSsoHarness({ cachedLocal = null, storageEnabled = true, isAuthDom = true, reducedMotion = false } = {}) {
+function createSsoHarness({ cachedLocal = null, storageEnabled = true, isAuthDom = true, reducedMotion = false, hostname = 'sso.tse.jus.br' } = {}) {
+  const isHmg = /(?:^|-)hmg\.tse\.jus\.br$/i.test(hostname);
+  const cacheKey = isHmg ? 'je_xt_sso_hmg_enabled' : 'je_xt_sso_enabled';
+  const storageKey = isHmg ? 'xtEnabledSsoHmg' : 'xtEnabledSso';
   const localData = new Map();
-  if (cachedLocal !== null) localData.set('je_xt_sso_enabled', cachedLocal);
-  const storageData = { xtEnabledSso: storageEnabled };
+  if (cachedLocal !== null) localData.set(cacheKey, cachedLocal);
+  const storageData = { [storageKey]: storageEnabled };
   let storageChangeListener = null;
   let runtimeMessageListener = null;
   let reloadCalls = 0;
@@ -195,7 +198,7 @@ function createSsoHarness({ cachedLocal = null, storageEnabled = true, isAuthDom
   };
 
   const window = {
-    location: { reload: () => { reloadCalls += 1; } },
+    location: { hostname, reload: () => { reloadCalls += 1; } },
     matchMedia: () => ({ matches: reducedMotion }),
     getComputedStyle(el) {
       if (el === cardEl) {
@@ -263,9 +266,9 @@ function createSsoHarness({ cachedLocal = null, storageEnabled = true, isAuthDom
       fns.forEach((fn) => fn());
       await new Promise((r) => setImmediate(r));
     },
-    triggerStorageChange: (newValue) => {
-      storageData.xtEnabledSso = newValue;
-      storageChangeListener?.({ xtEnabledSso: { newValue } }, 'local');
+    triggerStorageChange: (newValue, key = storageKey) => {
+      storageData[key] = newValue;
+      storageChangeListener?.({ [key]: { newValue } }, 'local');
     },
     sendRuntimeMessage: (msg) => {
       let resp = null;
@@ -346,6 +349,35 @@ test('ssoModernizer — sincroniza ao vivo via chrome.storage.onChanged, respeit
   // 3) Responde isReportRunning = false para o botão "Atualizar página do portal" do popup
   const resp = reduced.sendRuntimeMessage({ action: 'isReportRunning' });
   assert.equal(resp && resp.running, false);
+});
+
+test('ssoModernizer — SSO/Odin de HMG usa chave própria (xtEnabledSsoHmg), independente da produção', () => {
+  const hmg = createSsoHarness({ hostname: 'sso-interno-hmg.tse.jus.br', cachedLocal: 'true', storageEnabled: true });
+  assert.equal(hmg.window.JEPessoasSsoModernizer.getActiveStorageKey(), 'xtEnabledSsoHmg');
+  assert.equal(hmg.bodyEl.classList.contains('je-xt-enabled'), true);
+
+  // Mudança na chave de produção NÃO afeta a aba de HMG
+  hmg.triggerStorageChange(false, 'xtEnabledSso');
+  assert.equal(hmg.bodyEl.classList.contains('je-xt-enabled'), true);
+
+  // Mudança na chave de HMG desliga a aba de HMG
+  hmg.triggerStorageChange(false, 'xtEnabledSsoHmg');
+  assert.equal(hmg.bodyEl.classList.contains('je-xt-disabled'), true);
+  assert.equal(hmg.localData.get('je_xt_sso_hmg_enabled'), 'false');
+
+  // Clique no toggle persiste só na chave de HMG
+  const btn = hmg.elementsById.get('je-theme-toggle-floating');
+  btn.listeners.click({ type: 'click', preventDefault() {}, stopPropagation() {} });
+  assert.equal(hmg.storageData.xtEnabledSsoHmg, true);
+
+  const prd = createSsoHarness({ hostname: 'sso.tse.jus.br' });
+  assert.equal(prd.window.JEPessoasSsoModernizer.getActiveStorageKey(), 'xtEnabledSso');
+});
+
+test('sso.css — título acima do card fica na frente do Glow e o halo respira com amplitude visível', () => {
+  assert.match(ssoCssCode, /div\.content > \.sistema-cliente \{[^}]*z-index:\s*5/);
+  assert.match(ssoCssCode, /div\.content > div\.box-form-center \{\s*position: relative;\s*z-index: 1;/);
+  assert.match(ssoCssCode, /animation: jeSsoCardGlowPulse 3s ease-in-out infinite/);
 });
 
 test('sso.css — centraliza o layout, desloca o toggle sob .topo e aplica o Glow azul do TSE XT em div.content > div.box-form', () => {

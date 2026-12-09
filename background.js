@@ -14,7 +14,11 @@ const SPT_URL_PATTERNS = [
 
 const SSO_URL_PATTERNS = [
   '*://sso.tse.jus.br/realms/*',
-  '*://*.tse.jus.br/realms/*'
+  '*://sso-interno.tse.jus.br/realms/*',
+  '*://sso-hmg.tse.jus.br/realms/*',
+  '*://sso-interno-hmg.tse.jus.br/realms/*',
+  '*://*.tse.jus.br/realms/*',
+  '*://*.tse.jus.br/auth/realms/*'
 ];
 
 const SUPPORTED_PORTAL_URL_PATTERNS = [
@@ -41,6 +45,9 @@ function isSupportedPortalUrl(url) {
     const isTseHost = host === 'meuespaco.tse.jus.br'
       || host === 'spt-consultafrequencia.tse.jus.br'
       || host === 'sso.tse.jus.br'
+      || host === 'sso-interno.tse.jus.br'
+      || host === 'sso-hmg.tse.jus.br'
+      || host === 'sso-interno-hmg.tse.jus.br'
       || host.endsWith('.tse.jus.br');
     if (!isTseHost) return false;
     return parsed.pathname.startsWith('/portalservidor2/')
@@ -48,9 +55,11 @@ function isSupportedPortalUrl(url) {
       || parsed.pathname.startsWith('/spt-consultafrequencia/')
       || parsed.pathname === '/spt-consultafrequencia'
       || parsed.pathname.startsWith('/realms/')
-      || parsed.pathname === '/realms';
+      || parsed.pathname === '/realms'
+      || parsed.pathname.startsWith('/auth/realms/')
+      || parsed.pathname === '/auth/realms';
   } catch (_) {
-    return /^https?:\/\/(?:[a-z0-9-]+\.)*tse\.jus\.br\/(?:portalservidor2|spt-consultafrequencia|realms)(?:\/|$)/i.test(url);
+    return /^https?:\/\/(?:[a-z0-9-]+\.)*tse\.jus\.br\/(?:portalservidor2|spt-consultafrequencia|(?:auth\/)?realms)(?:\/|$)/i.test(url);
   }
 }
 
@@ -59,7 +68,7 @@ function isSptPortalUrl(url) {
 }
 
 function isSsoPortalUrl(url) {
-  return isSupportedPortalUrl(url) && /\/realms(?:\/|$)/i.test(String(url || ''));
+  return isSupportedPortalUrl(url) && /\/(?:auth\/)?realms(?:\/|$)/i.test(String(url || ''));
 }
 
 function safeReloadOrNotifyTab(tabId, url, reason) {

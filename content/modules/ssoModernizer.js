@@ -11,8 +11,23 @@
 window.JEPessoasSsoModernizer = (function () {
   'use strict';
 
-  const STORAGE_KEY = 'xtEnabledSso';
-  const LOCAL_CACHE_KEY = 'je_xt_sso_enabled';
+  const STORAGE_KEY_PRD = 'xtEnabledSso';
+  const STORAGE_KEY_HMG = 'xtEnabledSsoHmg';
+  const LOCAL_CACHE_KEY_PRD = 'je_xt_sso_enabled';
+  const LOCAL_CACHE_KEY_HMG = 'je_xt_sso_hmg_enabled';
+
+  function isHmgSsoHost(hostname) {
+    const h = String(hostname || (typeof window !== 'undefined' && window.location && window.location.hostname) || '').toLowerCase();
+    return /(?:^|-)hmg\.tse\.jus\.br$/i.test(h);
+  }
+
+  function getActiveStorageKey() {
+    return isHmgSsoHost() ? STORAGE_KEY_HMG : STORAGE_KEY_PRD;
+  }
+
+  function getActiveLocalCacheKey() {
+    return isHmgSsoHost() ? LOCAL_CACHE_KEY_HMG : LOCAL_CACHE_KEY_PRD;
+  }
   const FLIP_DURATION_MS = 520;
   const FLIP_REDUCED_DURATION_MS = 420;
   const FLIP_EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -23,7 +38,7 @@ window.JEPessoasSsoModernizer = (function () {
 
   function readCachedEnabled() {
     try {
-      return localStorage.getItem(LOCAL_CACHE_KEY) !== 'false';
+      return localStorage.getItem(getActiveLocalCacheKey()) !== 'false';
     } catch (_) {
       return true;
     }
@@ -31,7 +46,7 @@ window.JEPessoasSsoModernizer = (function () {
 
   function writeCachedEnabled(enabled) {
     try {
-      localStorage.setItem(LOCAL_CACHE_KEY, enabled ? 'true' : 'false');
+      localStorage.setItem(getActiveLocalCacheKey(), enabled ? 'true' : 'false');
     } catch (_) {}
   }
 
@@ -309,7 +324,8 @@ window.JEPessoasSsoModernizer = (function () {
       const nextState = !currentlyEnabled;
       setSsoEnabled(nextState, { animate: true });
       try {
-        chrome.storage?.local?.set({ [STORAGE_KEY]: nextState });
+        const key = getActiveStorageKey();
+        chrome.storage?.local?.set({ [key]: nextState });
       } catch (_) {}
     };
 
@@ -347,8 +363,9 @@ window.JEPessoasSsoModernizer = (function () {
     }, 600);
 
     try {
-      chrome.storage?.local?.get({ [STORAGE_KEY]: true }, (items) => {
-        const storageEnabled = !items || items[STORAGE_KEY] !== false;
+      const key = getActiveStorageKey();
+      chrome.storage?.local?.get({ [key]: true }, (items) => {
+        const storageEnabled = !items || items[key] !== false;
         const currentEnabled = document.body.classList.contains('je-xt-enabled');
         writeCachedEnabled(storageEnabled);
         if (storageEnabled !== currentEnabled) {
@@ -384,8 +401,9 @@ window.JEPessoasSsoModernizer = (function () {
   // Sincroniza em tempo real quando o usuário alterna a chave do SSO no popup
   try {
     chrome.storage?.onChanged?.addListener((changes, area) => {
-      if (area !== 'local' || !changes || !changes[STORAGE_KEY] || !initialized || !document.body) return;
-      const nextState = changes[STORAGE_KEY].newValue !== false;
+      const key = getActiveStorageKey();
+      if (area !== 'local' || !changes || !changes[key] || !initialized || !document.body) return;
+      const nextState = changes[key].newValue !== false;
       const currentlyEnabled = document.body.classList.contains('je-xt-enabled');
       if (nextState === currentlyEnabled) return;
       setSsoEnabled(nextState, { animate: true });
@@ -421,8 +439,13 @@ window.JEPessoasSsoModernizer = (function () {
   } catch (_) {}
 
   return {
-    STORAGE_KEY,
-    LOCAL_CACHE_KEY,
+    STORAGE_KEY_PRD,
+    STORAGE_KEY_HMG,
+    LOCAL_CACHE_KEY_PRD,
+    LOCAL_CACHE_KEY_HMG,
+    isHmgSsoHost,
+    getActiveStorageKey,
+    getActiveLocalCacheKey,
     isSsoAuthPage,
     setSsoEnabled,
     createPersistentToggle,
